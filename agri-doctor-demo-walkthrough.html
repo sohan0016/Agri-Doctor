@@ -1,0 +1,573 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agri Doctor — Demo Walkthrough</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #ffffff;
+    color: #1f2328;
+    padding: 32px 16px;
+  }
+  .wrapper { max-width: 760px; margin: 0 auto; }
+
+  /* Header */
+  .hero {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 24px; font-weight: 700; color: #1f2328; margin-bottom: 6px; }
+  .hero .sub { color: #57606a; font-size: 14px; }
+  .badge {
+    display: inline-block;
+    background: #3b82d4;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-top: 10px;
+    letter-spacing: 0.4px;
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #57606a;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  /* Step cards */
+  .steps { margin-bottom: 36px; }
+  .step {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 20px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #3b82d4;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-body h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .step-body p { color: #57606a; font-size: 13px; margin-bottom: 8px; }
+  .step-body .tip {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-left: 3px solid #3b82d4;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #1f2328;
+  }
+  .step-body .tip strong { color: #3b82d4; }
+  .step-body .warn {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 3px solid #f59e0b;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #78350f;
+    margin-top: 6px;
+  }
+
+  /* Mock UI screenshots (SVG diagrams) */
+  .screen {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 10px 0 6px;
+    background: #fff;
+  }
+  .screen-bar {
+    background: #e5e7eb;
+    padding: 6px 12px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ef4444; }
+  .dot-y { background: #f59e0b; }
+  .dot-g { background: #22c55e; }
+  .screen-url { font-size: 11px; color: #57606a; margin-left: 8px; background: #fff; border-radius: 4px; padding: 2px 10px; }
+  .screen-body { padding: 16px; display: flex; gap: 12px; }
+  .sidebar-mock {
+    width: 160px;
+    flex-shrink: 0;
+    background: #f0fdf4;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 11px;
+    border: 1px solid #bbf7d0;
+  }
+  .sidebar-mock .s-title { font-weight: 700; font-size: 12px; color: #166534; margin-bottom: 8px; }
+  .sidebar-mock .s-field { background: #fff; border: 1px solid #d1d5db; border-radius: 4px; padding: 5px 7px; margin-bottom: 6px; color: #57606a; font-size: 11px; }
+  .sidebar-mock .s-ok { color: #16a34a; font-weight: 600; font-size: 11px; margin-top: 6px; }
+  .main-mock { flex: 1; }
+  .main-mock .m-title { font-weight: 700; font-size: 13px; margin-bottom: 8px; color: #1f2328; }
+  .upload-box {
+    border: 2px dashed #d1d5db;
+    border-radius: 6px;
+    padding: 14px;
+    text-align: center;
+    color: #57606a;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  .upload-box.has-img { border-color: #22c55e; border-style: solid; background: #f0fdf4; }
+  .img-preview {
+    width: 100%;
+    height: 70px;
+    background: linear-gradient(135deg, #166534 0%, #4ade80 100%);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .btn-primary {
+    background: #3b82d4;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: default;
+    display: inline-block;
+  }
+  .btn-disabled {
+    background: #d1d5db;
+    color: #9ca3af;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+  }
+  .progress-bar { height: 8px; background: #e5e7eb; border-radius: 4px; margin: 8px 0; overflow: hidden; }
+  .progress-fill { height: 100%; background: #3b82d4; border-radius: 4px; }
+
+  /* Results tabs mock */
+  .tabs-mock { display: flex; gap: 2px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tab { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 4px 4px 0 0; padding: 4px 10px; font-size: 11px; color: #57606a; }
+  .tab.active { background: #fff; border-bottom-color: #fff; color: #1f2328; font-weight: 600; }
+  .result-card { border: 1px solid #e5e7eb; border-radius: 0 6px 6px 6px; padding: 12px; font-size: 11px; }
+  .result-card .r-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #f3f4f6; }
+  .result-card .r-label { color: #57606a; }
+  .result-card .r-val { font-weight: 600; color: #1f2328; }
+  .result-card .r-val.green { color: #16a34a; }
+  .result-card .r-val.orange { color: #d97706; }
+
+  /* Agent pipeline */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+  }
+  .agent-pill {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1f2328;
+  }
+  .agent-pill.done { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+  .arrow { color: #9ca3af; font-size: 12px; }
+
+  /* Tips grid */
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+  .tip-card { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; }
+  .tip-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .tip-card ul { padding-left: 16px; color: #57606a; font-size: 12px; }
+  .tip-card ul li { margin-bottom: 3px; }
+
+  /* FAQ */
+  .faq { margin-bottom: 32px; }
+  .faq-item { border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: 8px; overflow: hidden; }
+  .faq-q { background: #f7f8fa; padding: 11px 16px; font-size: 13px; font-weight: 600; }
+  .faq-a { padding: 11px 16px; font-size: 13px; color: #57606a; border-top: 1px solid #e5e7eb; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  
+  <div class="hero">
+    <h1>🌿 Agri Doctor — How to Use</h1>
+    <p class="sub">Step-by-step demo walkthrough for crop disease AI diagnosis</p>
+    <div class="badge">IBM watsonx.ai · 5 Agents · 9 Guardrails</div>
+  </div>
+
+  
+  <div class="steps">
+    <div class="section-label">Before You Start</div>
+
+    <div class="step">
+      <div class="step-num">0</div>
+      <div class="step-body">
+        <h3>Start the App</h3>
+        <p>Open a terminal in the project folder and run:</p>
+        <div class="tip"><strong>Command:</strong> <code>streamlit run app.py</code><br />Then open <strong>http://localhost:8501</strong> in your browser.</div>
+        <div class="warn">Make sure your <code>.env</code> has <code>LLM_PROVIDER=watsonx</code> and your IBM credentials filled in. Currently confirmed ✅</div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="steps">
+    <div class="section-label">Step-by-Step Walkthrough</div>
+
+    
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Enter Your IBM watsonx.ai Credentials (Sidebar)</h3>
+        <p>On the left sidebar, expand the <strong>🔑 Credentials</strong> section and paste your IBM API Key and watsonx Project ID.</p>
+        <div class="screen">
+          <div class="screen-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+            <span class="screen-url">localhost:8501</span>
+          </div>
+          <div class="screen-body">
+            <div class="sidebar-mock">
+              <div class="s-title">🔑 Credentials</div>
+              <div style="font-size:10px;color:#57606a;margin-bottom:4px">IBM API Key</div>
+              <div class="s-field">••••••••••••••••••</div>
+              <div style="font-size:10px;color:#57606a;margin-bottom:4px">watsonx Project ID</div>
+              <div class="s-field">••••••••••••••••••</div>
+              <div class="s-ok">🔒 ✅ Credentials provided</div>
+            </div>
+            <div class="main-mock">
+              <div class="m-title">🌿 Agri Doctor — Crop Disease Diagnosis</div>
+              <div style="font-size:11px;color:#57606a">Upload a clear photograph of your affected crop and receive an AI-powered diagnosis.</div>
+            </div>
+          </div>
+        </div>
+        <div class="tip"><strong>Tip:</strong> If credentials are already in your <code>.env</code> file, the sidebar auto-fills — you'll see "✅ Credentials provided" immediately.</div>
+      </div>
+    </div>
+
+    
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Fill in Crop Details (Optional but Recommended)</h3>
+        <p>Expand the <strong>📋 Crop Details</strong> section and fill in what you know. This helps the AI give more accurate advice.</p>
+        <div class="screen">
+          <div class="screen-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+            <span class="screen-url">localhost:8501</span>
+          </div>
+          <div class="screen-body" style="flex-direction:column">
+            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:12px;font-size:11px">
+              <div style="font-weight:700;margin-bottom:8px;font-size:12px">📋 Crop Details (Optional — improves accuracy)</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div>
+                  <div style="color:#57606a;margin-bottom:3px">Crop Type</div>
+                  <div style="border:1px solid #d1d5db;border-radius:4px;padding:5px 8px;background:#fff;font-size:11px">Maize</div>
+                  <div style="color:#57606a;margin-bottom:3px;margin-top:8px">Growth Stage</div>
+                  <div style="border:1px solid #d1d5db;border-radius:4px;padding:5px 8px;background:#fff;font-size:11px">Vegetative ▾</div>
+                </div>
+                <div>
+                  <div style="color:#57606a;margin-bottom:3px">Location / Region</div>
+                  <div style="border:1px solid #d1d5db;border-radius:4px;padding:5px 8px;background:#fff;font-size:11px">Nairobi, Kenya</div>
+                  <div style="color:#57606a;margin-bottom:3px;margin-top:8px">Describe Symptoms</div>
+                  <div style="border:1px solid #d1d5db;border-radius:4px;padding:5px 8px;background:#fff;font-size:11px;height:36px">Small insects on stem...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tip"><strong>Fields:</strong> Crop Type · Growth Stage · Location · Symptom Description — all optional, all improve diagnosis accuracy.</div>
+      </div>
+    </div>
+
+    
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Upload Your Crop Photo</h3>
+        <p>Click <strong>Browse files</strong> and select a JPG or PNG photo of the affected plant. Max 10 MB, min 100×100 px.</p>
+        <div class="screen">
+          <div class="screen-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+            <span class="screen-url">localhost:8501</span>
+          </div>
+          <div class="screen-body">
+            <div class="main-mock" style="flex:1">
+              <div class="m-title">📸 Upload Crop Image</div>
+              <div class="upload-box has-img">
+                <div class="img-preview">🌿 crop_image.jpg</div>
+                <div style="font-size:10px;color:#57606a">Format: JPEG · 1024×768 px · 245 KB</div>
+                <div style="color:#16a34a;font-weight:600;font-size:11px;margin-top:4px">✅ Image validated successfully</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tip"><strong>Best photos:</strong> Clear, close-up, well-lit. Focus on the affected leaf, stem, or fruit — avoid blurry or dark shots.</div>
+        <div class="warn"><strong>Rejected if:</strong> File is not JPG/PNG · Larger than 10 MB · Smaller than 100×100 px · Not a real image file.</div>
+      </div>
+    </div>
+
+    
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>Click "🔍 Diagnose Crop"</h3>
+        <p>Once the image is validated, the blue <strong>Diagnose Crop</strong> button appears. Click it to start the 5-agent AI pipeline.</p>
+        <div class="screen">
+          <div class="screen-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+            <span class="screen-url">localhost:8501</span>
+          </div>
+          <div class="screen-body" style="flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="btn-primary">🔍 Diagnose Crop</div>
+              <div style="font-size:11px;color:#57606a">Analysis runs five AI agents sequentially. This may take 15–60 seconds.</div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:600;margin-bottom:4px">🚀 Running pipeline…</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+              <div class="pipeline">
+                <div class="agent-pill done">🔬 Pathologist</div>
+                <div class="arrow">→</div>
+                <div class="agent-pill done">🔭 Research</div>
+                <div class="arrow">→</div>
+                <div class="agent-pill">📋 Extension Officer</div>
+                <div class="arrow">→</div>
+                <div class="agent-pill">🛡️ Safety</div>
+                <div class="arrow">→</div>
+                <div class="agent-pill">🎯 Supervisor</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tip"><strong>Wait time:</strong> 15–60 seconds with real watsonx.ai. The progress bar shows which agent is currently running.</div>
+      </div>
+    </div>
+
+    
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h3>Read Your Diagnosis Results</h3>
+        <p>Results appear in <strong>7 tabs</strong>. Start with <strong>🔬 Diagnosis</strong>, then check <strong>📋 Advisory</strong> for treatment steps.</p>
+        <div class="screen">
+          <div class="screen-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+            <span class="screen-url">localhost:8501</span>
+          </div>
+          <div class="screen-body" style="flex-direction:column">
+            <div class="tabs-mock">
+              <div class="tab active">🔬 Diagnosis</div>
+              <div class="tab">📋 Advisory</div>
+              <div class="tab">🔭 Research</div>
+              <div class="tab">🛡️ Safety</div>
+              <div class="tab">🤖 Agent Activity</div>
+              <div class="tab">🛡️ Guardrails</div>
+              <div class="tab">📄 Full Report</div>
+            </div>
+            <div class="result-card">
+              <div class="r-row"><span class="r-label">Disease Name</span><span class="r-val">Aphid Infestation</span></div>
+              <div class="r-row"><span class="r-label">Confidence</span><span class="r-val green">87%</span></div>
+              <div class="r-row"><span class="r-label">Severity</span><span class="r-val orange">Moderate–High</span></div>
+              <div class="r-row"><span class="r-label">Pathogen Type</span><span class="r-val">Insect Pest</span></div>
+              <div class="r-row"><span class="r-label">Affected Part</span><span class="r-val">Stem / New Growth</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h3>Download Your Report</h3>
+        <p>Go to the <strong>📄 Full Report</strong> tab and download the diagnosis as a <strong>.txt</strong> or <strong>.pdf</strong> file to share with an agronomist.</p>
+        <div class="tip"><strong>Downloads available:</strong> 📥 Report (.txt)  ·  📥 Report (.pdf) — both contain the full diagnosis, advisory, and research summary.</div>
+      </div>
+    </div>
+
+  </div>
+
+  
+  <div style="margin-bottom:32px">
+    <div class="section-label">What Each Result Tab Contains</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="background:#f7f8fa">
+          <th style="text-align:left;padding:8px 12px;border:1px solid #e5e7eb">Tab</th>
+          <th style="text-align:left;padding:8px 12px;border:1px solid #e5e7eb">Agent</th>
+          <th style="text-align:left;padding:8px 12px;border:1px solid #e5e7eb">What you'll find</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">🔬 Diagnosis</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb;color:#57606a">Pathologist</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">Disease name, confidence %, severity, pathogen type, affected plant part</td>
+        </tr>
+        <tr style="background:#f7f8fa">
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">📋 Advisory</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb;color:#57606a">Extension Officer</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">Immediate actions, treatment options, prevention tips in farmer-friendly language</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">🔭 Research</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb;color:#57606a">Research Agent</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">Pathogen biology, disease cycle, scientific background</td>
+        </tr>
+        <tr style="background:#f7f8fa">
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">🛡️ Safety</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb;color:#57606a">Safety Agent</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">Safety approval, contradictions flagged, disclaimer, compliance check</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">🤖 Agent Activity</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb;color:#57606a">All agents</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">Execution trace — latency per agent, token usage, success/fail per step</td>
+        </tr>
+        <tr style="background:#f7f8fa">
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">🛡️ Guardrails</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb;color:#57606a">GuardrailEngine</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">All 9 guardrail categories — checks passed, violations detected</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">📄 Full Report</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb;color:#57606a">Supervisor</td>
+          <td style="padding:8px 12px;border:1px solid #e5e7eb">Complete synthesised report + Download as .txt / .pdf</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div style="margin-bottom:32px">
+    <div class="section-label">Tips for Best Results</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h4>📸 Photo Quality</h4>
+        <ul>
+          <li>Take in natural daylight</li>
+          <li>Focus on the most affected area</li>
+          <li>Include both healthy &amp; sick parts</li>
+          <li>Avoid blur — keep the camera still</li>
+          <li>Min resolution: 300×300 px recommended</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h4>📋 Context Details</h4>
+        <ul>
+          <li>Name the crop (e.g. "Maize", "Tomato")</li>
+          <li>Select the growth stage</li>
+          <li>Add your location / region</li>
+          <li>Describe when symptoms started</li>
+          <li>Mention any chemicals already used</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h4>✅ What Works Well</h4>
+        <ul>
+          <li>Leaf spots, blight, rust, mildew</li>
+          <li>Aphid &amp; pest infestations (close-up)</li>
+          <li>Stem rot, wilting patterns</li>
+          <li>Fruit lesions and discolouration</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h4>⚠️ Limitations</h4>
+        <ul>
+          <li>Not a certified lab diagnosis</li>
+          <li>No specific pesticide dosages given</li>
+          <li>Verify with a local agronomist</li>
+          <li>Low-confidence cases flagged for expert review</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="faq">
+    <div class="section-label">Common Questions</div>
+
+    <div class="faq-item">
+      <div class="faq-q">The "Diagnose Crop" button looks grey — is it broken?</div>
+      <div class="faq-a">No. It's the default Streamlit button style. It is clickable once an image is uploaded and credentials are provided. The button only truly disables while analysis is already running.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Analysis failed with "AuthenticationError" — what do I do?</div>
+      <div class="faq-a">Your IBM API key or Project ID is incorrect. Go to IBM Cloud → Manage → Security → API Keys to get the key, and watsonx.ai → Your project → Manage → General for the Project ID. Update your <code>.env</code> file and restart the app.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Results say "MOCK MODE" — the AI isn't real?</div>
+      <div class="faq-a">Mock mode is active. Open your <code>.env</code> file, set <code>LLM_PROVIDER=watsonx</code>, and restart the Streamlit app. Your credentials are already confirmed present.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">How long does a diagnosis take?</div>
+      <div class="faq-a">15–60 seconds with real watsonx.ai credentials, depending on your internet connection. The progress bar shows each agent completing in sequence.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Can I see the Performance Dashboard?</div>
+      <div class="faq-a">Yes — use the navigation dropdown at the top of the page and select <strong>📊 Performance Dashboard</strong>. It shows agent latency, token usage, success rates, and guardrail activity after at least one diagnosis has been run.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Made with IBM Bob  ·  Agri Doctor v1.0  ·  IBM SkillsBuild Hackathon
+  </div>
+</div>
+</body>
+</html>
